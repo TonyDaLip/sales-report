@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10263b">
+  <meta name="description" content="Управленческий отчёт о потоке обращений, конверсии, работе команды и потребности в штате.">
+  <title>Отчёт по обработке обращений · Июнь — август</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <section class="overview container" id="overview" aria-labelledby="overview-title">
+      <header class="report-heading"><div><span class="eyebrow">Управленческий отчёт · Июнь — август</span><h1 id="overview-title">Аналитика обращений</h1></div><a class="top-action" href="#staff">К расчёту штата <span aria-hidden="true">↓</span></a></header>
+        <article class="card chart-card">
+          <div class="card-heading chart-heading"><div><h2>Динамика входящего потока</h2><p>Среднее количество обращений в день</p></div><div class="segmented" role="group" aria-label="Показатель графика"><button type="button" class="segment active" data-metric="warm" aria-pressed="true">Тёплые</button><button type="button" class="segment" data-metric="hot" aria-pressed="false">Горячие</button></div></div>
+          <div class="period-control"><strong>Ключевые показатели</strong><div class="segmented period-toggle" role="group" aria-label="Месяц отчёта"><button type="button" class="segment" data-month="0" aria-pressed="false">Июнь</button><button type="button" class="segment" data-month="1" aria-pressed="false">Июль</button><button type="button" class="segment active" data-month="2" aria-pressed="true">Август</button></div></div>
+          <div class="summary-strip" aria-live="polite">
+            <div class="summary-item"><span>Тёплые контакты / день</span><strong id="warm-kpi">176</strong><small class="summary-growth" id="warm-delta">+91% к июню</small></div>
+            <div class="summary-item"><span>Горячие заявки / день</span><strong id="hot-kpi">18</strong><small class="summary-growth" id="hot-delta">+100% к июню</small></div>
+            <div class="summary-item"><span>Горячие / тёплые</span><strong><span id="ratio-kpi">10,2</span>%</strong><small id="ratio-count">1 : 9,8</small></div>
+            <div class="summary-item"><span>Первое касание</span><strong>8 ч 40 мин</strong><small>Медиана · общий замер</small></div>
+          </div>
+          <div class="chart-layout">
+            <div class="chart" id="traffic-chart" aria-label="График: 92 в июне, 127 в июле, 176 в августе" role="img">
+              <div class="chart-axis" aria-hidden="true"><span data-axis="4">200</span><span data-axis="3">150</span><span data-axis="2">100</span><span data-axis="1">50</span><span data-axis="0">0</span></div>
+              <div class="plot">
+                <div class="gridlines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="bar-group"><div class="bar-track"><div class="bar" style="--height:46%"><span class="bar-value">92</span></div></div><span class="month">Июнь</span></div>
+                <div class="bar-group"><div class="bar-track"><div class="bar" style="--height:63.5%"><span class="bar-value">127</span></div></div><span class="month">Июль</span></div>
+                <div class="bar-group selected-month"><div class="bar-track"><div class="bar final-bar" style="--height:88%"><span class="bar-value">176</span></div></div><span class="month">Август</span></div>
+              </div>
+            </div>
+            <aside class="chart-insight" aria-live="polite"><span class="eyebrow" id="chart-caption">Тёплые контакты</span><strong id="metric-growth">+91,3%</strong><span>рост за два месяца</span><div class="insight-divider"></div><p id="metric-detail">В августе ежедневно поступало на 84 контакта больше, чем в июне.</p><div class="mini-change" id="metric-change">+38,0% в июле · +38,6% в августе</div></aside>
+          </div>
+          <div class="chart-footer"><span><i class="legend-dot warm-dot"></i> Тёплые: 92 → 127 → 176</span><span><i class="legend-dot hot-dot"></i> Горячие: 9 → 14 → 18</span></div>
+        </article>
+    </section>
+
+    <section class="section container" id="traffic" aria-labelledby="traffic-title">
+      <div class="section-heading"><h2 id="traffic-title">Когда возникает нагрузка</h2></div>
+      <div class="two-col card traffic-grid">
+        <article class="split-card"><div class="card-heading"><div><h3>Распределение контактов по времени</h3><p>Доля суточного входящего потока</p></div></div>
+          <div class="time-stat"><strong>64<span>%</span></strong><div><span class="time-pill">18:30 — 22:30</span><p>всего за 4 часа</p></div></div>
+          <div class="time-distribution" role="img" aria-label="64 процента в период 18:30–22:30, 36 процентов в остальное время"><div class="rest-time">36%</div><div class="peak-time">64%</div></div>
+          <div class="distribution-labels"><span><i class="legend-dot muted-dot"></i> Остальное время</span><span><i class="legend-dot warm-dot"></i> Вечернее окно</span></div>
+          <div class="small-note">В августе это около <b>113 контактов за 4 часа</b>. Отдел работает ежедневно.</div>
+        </article>
+        <article class="split-card launch-card"><div class="card-heading"><div><h3>Нагрузка живого запуска</h3><p>Новые тёплые контакты в день</p></div><span class="soft-badge">Обычно 2 дня</span></div>
+          <div class="launch-bars"><div class="launch-row"><div><span>Обычный день · август</span><b>176</b></div><div class="horizontal-track"><i style="--width:25.5%"></i></div></div><div class="launch-row"><div><span>Средний день запуска</span><b>420 <small>×2,4</small></b></div><div class="horizontal-track"><i class="launch-average" style="--width:60.9%"></i></div></div><div class="launch-row"><div><span>Максимальный пик</span><b>690 <small>×3,9</small></b></div><div class="horizontal-track"><i class="launch-peak" style="--width:100%"></i></div></div></div>
+          <div class="peak-hot"><span>Пик горячих заявок</span><strong>86 <small>в день</small></strong></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="team" aria-labelledby="team-title">
+      <div class="section-heading"><h2 id="team-title">Ресурс и скорость обработки</h2></div>
+      <div class="two-col card team-grid">
+        <article class="team-card"><div class="card-heading"><div><h3>Загрузка менеджеров</h3><p>Текущий аутсорс</p></div></div>
+          <div class="capacity-grid"><div><span>Менеджеров в штате</span><strong>12</strong></div><div><span>В среднем в смене</span><strong>9,2</strong></div></div>
+          <div class="shift-share">В одной смене в среднем <b>77% штата</b></div>
+          <div class="stat-table"><div><span>Попыток звонка</span><b>96 <small>/ менеджера в день</small></b></div><div><span>Сообщений</span><b>118 <small>/ менеджера в день</small></b></div><div><span>Время на телефоне с гудками</span><b>128 <small>мин</small></b></div><div><span>Зафиксированная активность</span><b>6,2 <small>ч / день</small></b></div></div>
+        </article>
+        <article class="speed-card"><div class="card-heading"><div><h3>Скорость первого контакта</h3></div><span class="soft-badge warning-badge">Зона внимания</span></div>
+          <div class="speed-main"><span>Медиана первого касания</span><strong>8 ч 40 мин</strong></div>
+          <div class="response-label">Доля обращений, получивших ответ</div>
+          <div class="response-row"><div><span>За 15 минут</span><strong>6%</strong></div><div class="horizontal-track" role="img" aria-label="6 из 100 обращений получают ответ за 15 минут"><i class="response-urgent" style="--width:6%"></i></div></div>
+          <div class="response-row"><div><span>За 3 рабочих часа</span><strong>34%</strong></div><div class="horizontal-track" role="img" aria-label="34 из 100 обращений получают ответ за 3 рабочих часа"><i class="response-slow" style="--width:34%"></i></div></div>
+          <div class="response-scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
+          <div class="automation-note"><b class="automation-value">65%</b><p><strong>Сначала отвечает только автоматика.</strong> Человек подключается позже или не подключается.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="funnel" aria-labelledby="funnel-title">
+      <div class="section-heading"><h2 id="funnel-title">Воронка продаж</h2></div>
+      <article class="card funnel-card" data-mode="compare">
+        <div class="funnel-controls"><div><strong>Группа обращений</strong><p id="funnel-mode-note">Сравните результаты двух групп</p></div><div class="segmented funnel-toggle" role="group" aria-label="Показать группу обращений в воронке"><button type="button" class="segment active" data-funnel-mode="compare" aria-pressed="true">Сравнение</button><button type="button" class="segment" data-funnel-mode="warm" aria-pressed="false">Тёплые</button><button type="button" class="segment" data-funnel-mode="hot" aria-pressed="false">Горячие</button></div></div>
+        <div class="funnel-header"><div class="funnel-series"><i class="legend-dot warm-dot"></i><span>100 тёплых контактов</span></div><div class="funnel-series hot-series"><i class="legend-dot hot-dot"></i><span>100 горячих заявок</span></div></div>
+        <div class="funnel-stage"><div class="funnel-stage-number">01</div><div class="funnel-stage-content"><h3>Начали диалог</h3><div class="funnel-pair"><div class="funnel-track"><i style="--width:64%"></i><b>64%</b></div><div class="funnel-track hot-track"><i style="--width:82%"></i><b>82%</b></div></div></div></div>
+        <div class="funnel-stage"><div class="funnel-stage-number">02</div><div class="funnel-stage-content"><h3>Оформили заказ или внесли деньги</h3><div class="funnel-pair"><div class="funnel-track"><i style="--width:18%"></i><b>18%</b></div><div class="funnel-track hot-track"><i style="--width:61%"></i><b>61%</b></div></div></div></div>
+        <div class="funnel-stage final-stage"><div class="funnel-stage-number">03</div><div class="funnel-stage-content"><h3>Полностью оплатили за 14 дней</h3><div class="funnel-pair"><div class="funnel-track"><i style="--width:7%"></i><b>7%</b></div><div class="funnel-track hot-track"><i style="--width:43%"></i><b>43%</b></div></div></div></div>
+        <div class="funnel-insight"><div class="funnel-multiple">×6,1</div><div><strong>Вероятность полной оплаты у горячих заявок выше в 6,1 раза.</strong><p>Разница в конверсии составляет 36 п. п. Поэтому горячие заявки стоит выделять в приоритетную очередь.</p></div></div>
+      </article>
+    </section>
+
+    <section class="section staff-section" id="staff" aria-labelledby="staff-title">
+      <div class="container"><div class="section-heading"><h2 id="staff-title">Калькулятор собственного штата</h2></div>
+        <div class="calculator card">
+          <div class="calc-inputs">
+            <div class="card-heading"><div><h3>Параметры расчёта</h3><p>Исходные допущения можно изменить</p></div><button class="reset-button" type="button" id="reset-calculator">↺ Сбросить</button></div>
+            <fieldset class="scenario-field"><legend>Сценарий нагрузки</legend><div class="scenario-options"><button type="button" data-scenario="normal" class="scenario-option selected" aria-pressed="true"><strong>Обычный</strong><small>176 в день</small></button><button type="button" data-scenario="launch" class="scenario-option" aria-pressed="false"><strong>Запуск</strong><small>420 в день</small></button><button type="button" data-scenario="peak" class="scenario-option" aria-pressed="false"><strong>Пик</strong><small>690 в день</small></button></div></fieldset>
+            <div class="range-field"><div class="range-heading"><label for="daily-hours">Полезная работа в обычный день</label><output id="daily-value" for="daily-hours">48 ч</output></div><input id="daily-hours" type="range" min="24" max="96" step="2" value="48"><div class="range-limits"><span>24 ч</span><span>96 ч</span></div></div>
+            <div class="range-field"><div class="range-heading"><label for="shift-hours">Полезная работа за смену</label><output id="shift-value" for="shift-hours">7 ч</output></div><input id="shift-hours" type="range" min="4" max="9" step="0.5" value="7"><div class="range-limits"><span>4 ч</span><span>9 ч</span></div></div>
+            <fieldset class="schedule-field"><legend>График менеджера</legend><div class="segmented schedule-toggle"><button type="button" data-shifts="5" class="segment active" aria-pressed="true">5/2 · 5 смен</button><button type="button" data-shifts="6" class="segment" aria-pressed="false">6/1 · 6 смен</button></div></fieldset>
+            <div class="range-field last-range"><div class="range-heading"><label for="reserve">Резерв к базовому штату</label><output id="reserve-value" for="reserve">20%</output></div><input id="reserve" type="range" min="0" max="40" step="5" value="20"><div class="range-limits"><span>0%</span><span>40%</span></div></div>
+          </div>
+          <div class="calc-results" aria-live="polite">
+            <div class="result-top"><span class="eyebrow" id="result-scenario">Обычный режим · 7 дней</span><span class="result-tag">Рекомендация</span></div>
+            <div class="result-label">Штат с резервом</div><div class="result-main"><strong id="recommended">12</strong><span>менеджеров</span></div><p id="result-summary">10 в базовом штате + 2 в резерве.</p>
+            <div class="result-breakdown"><div><span>Нагрузка в выбранный день</span><strong id="required-hours">48 ч</strong></div><div><span>Менеджеров в смене</span><strong id="daily-managers">7</strong></div><div><span>Базовый штат по графику</span><strong id="base-staff">10</strong></div><div><span>Минимум по объёму часов</span><strong id="hours-staff">10</strong></div></div>
+            <div class="formula-note"><strong>Как рассчитано</strong><p id="formula-text">48 ÷ 7 = 6,86 → 7 в смене. 7 × 7 ÷ 5 = 9,8 → 10 в штате. С резервом 20%: 12.</p><p id="scenario-note">Отдел работает ежедневно. Численность округляется вверх, чтобы обеспечить полные смены; минимум по часам рассчитан по суммарному недельному объёму.</p></div>
+          </div>
+        </div>
+        <div class="assumptions"><strong>Методика.</strong> Исходные данные: 48 полезных часов в день, 7 часов за смену, работа отдела 7 дней в неделю. Резерв 20% — выбранное допущение. Для запуска используется условно линейный рост часов относительно 176 контактов и два таких дня в неделю. Фактическое распределение трудозатрат по типам обращений неизвестно.</div>
+      </div>
+    </section>
+
+    <section class="section container decision-section" id="decision" aria-labelledby="decision-title">
+      <div class="section-heading decision-heading"><h2 id="decision-title">Стоит ли переходить к собственной команде?</h2><button class="recommendation-button" type="button" id="recommendation-toggle" aria-expanded="false" aria-controls="recommendation-content">Показать рекомендацию <span aria-hidden="true">↓</span></button></div>
+      <div id="recommendation-content" hidden>
+      <div class="decision-banner"><div><span class="eyebrow">Рекомендуемое решение</span><h3>Да — начать переход через пилот</h3><p>Поток тёплых контактов вырос на 91%, а медиана первого касания составляет 8 ч 40 мин. Только 6% обращений получают ответ за 15 минут. Собственная команда позволит проверить эффективность прямого управления сменами и приоритетами.</p><p class="decision-staffing" id="decision-summary">При графике 5/2 и резерве 20% расчётный ориентир — 10 человек в основном штате и 2 в резерве.</p></div><div class="decision-number"><strong id="decision-headcount">12</strong><span>расчётный штат</span><span id="decision-reserve">10 + 2 в резерве</span></div></div>
+      <div class="callout decision-scenario" id="decision-scenario" hidden><span class="callout-icon" aria-hidden="true">↗</span><div id="decision-scenario-text"></div></div>
+      <div class="action-grid card"><article class="action-card"><h3>Пилотный режим</h3><p>Усилить смены с 18:30 до 22:30, сохранить покрытие 7 дней и выделить горячие заявки в приоритетную очередь.</p></article><article class="action-card"><h3>Экономика перехода</h3><p>Сравнить оплату подрядчика с полными расходами собственного отдела: зарплаты, налоги, найм, обучение, управление и инструменты. В исходных данных затрат нет.</p></article><article class="action-card"><h3>Условие полного перехода</h3><p>Расширить пилот при сокращении времени первого касания, сохранении или росте конверсии и приемлемой стоимости полностью оплаченного заказа.</p></article></div>
+      <div class="control-note"><strong>Контроль пилота:</strong> медиана первого касания, ответы за 15 минут и 3 рабочих часа, полная оплата за 14 дней, полезные часы и стоимость оплаченного заказа. Для двух дней запуска предусмотреть временное усиление.</div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><span>Аналитический отчёт по данным тестового задания</span><span>Период: июнь — август</span><a href="#overview">К началу ↑</a></div></footer>
+</body>
+</html>
